@@ -86,6 +86,17 @@
         ['每日一问', '/philosophy.html']
       ]}
     ],
+    'thinking.html': [
+      { head: '课程萃取', items: [
+        ['NLP 概念图谱', '/thinking.html#concepts'],
+        ['崔老师关键讲解', '/thinking.html#teaching'],
+        ['案例与隐喻', '/thinking.html#cases'],
+        ['讲课与思考模式', '/thinking.html#patterns']
+      ]},
+      { head: '课程档案', items: [
+        ['逐讲论文', '/marathon/thinking.html']
+      ]}
+    ],
     'cuisine.html': [
       { head: '私房菜', items: [
         ['崔老师食谱', '/cuisine.html'],
@@ -215,6 +226,7 @@
     'ai.html': '人工智能',
     'art.html': '艺术鉴赏',
     'philosophy.html': '哲学思考',
+    'thinking.html': '思考如何思考',
     'cuisine.html': '私房菜'
   };
 

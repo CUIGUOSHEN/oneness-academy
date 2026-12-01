@@ -1802,3 +1802,93 @@ html, body { overflow-x: hidden; }
 }
 .nav-member-name { font-size: 14px; color: #1d1d1f; max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-member-link:hover .nav-member-name { color: #c3272b; }
+
+/* ============================================================
+   思考如何思考 · 顶级课程萃取页
+   ============================================================ */
+.globalnav a.active { color: var(--brand-red); font-weight: 600; }
+.tat-hero { background: var(--paper); border-bottom: 1px solid var(--hairline); }
+.tat-hero-inner { max-width: 1024px; margin: 0 auto; padding: 88px 32px 72px; }
+.tat-kicker, .tat-eyebrow { color: var(--c-ochre); font-size: 12px; font-weight: 600; letter-spacing: .12em; }
+.tat-hero h1 { margin-top: 24px; font-size: clamp(48px, 8vw, 84px); line-height: 1.08; letter-spacing: -.04em; font-weight: 650; }
+.tat-en { margin-top: 16px; color: var(--ink-soft); font-size: clamp(17px, 2.4vw, 24px); }
+.tat-lead { max-width: 760px; margin-top: 32px; font-size: clamp(20px, 3vw, 30px); line-height: 1.55; color: var(--ink); }
+.tat-meta { margin-top: 32px; color: var(--ink-faint); font-size: 13px; }
+.tat-localnav { position: sticky; top: var(--nav-h); z-index: 9000; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--hairline); backdrop-filter: blur(18px); }
+.tat-localnav-inner { max-width: 1024px; margin: 0 auto; padding: 0 24px; display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.tat-localnav-inner::-webkit-scrollbar { display: none; }
+.tat-localnav a { flex: none; min-height: 48px; display: flex; align-items: center; color: var(--ink-soft); font-size: 13px; border-bottom: 2px solid transparent; }
+.tat-localnav a:hover, .tat-localnav a:active { color: var(--brand-red); border-bottom-color: var(--brand-red); }
+.tat-shell { max-width: 1024px; margin: 0 auto; padding: 0 32px; }
+.tat-overview { padding: 72px 0 64px; }
+.tat-section-head { max-width: 800px; }
+.tat-section-head h2 { margin-top: 16px; font-size: clamp(30px, 4.6vw, 48px); line-height: 1.25; letter-spacing: -.025em; }
+.tat-section-head p { margin-top: 20px; color: var(--ink-soft); font-size: 16px; line-height: 1.8; }
+.tat-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+.tat-stat { border: 1px solid var(--hairline); border-radius: 12px; padding: 24px; background: #fff; }
+.tat-stat strong { display: block; color: var(--c-ochre); font-size: 36px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tat-stat span { display: block; margin-top: 8px; color: var(--ink-soft); font-size: 13px; }
+.tat-reading-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.tat-reading-card { min-height: 184px; padding: 24px; border: 1px solid var(--hairline); border-radius: 12px; background: #fff; transition: border-color .2s ease, transform .2s ease; }
+.tat-reading-card:hover { border-color: var(--c-ochre); transform: translateY(-2px); }
+.tat-reading-card:active { transform: translateY(0); }
+.tat-reading-card span { color: var(--c-ochre); font-size: 12px; }
+.tat-reading-card h3 { margin-top: 16px; font-size: 22px; }
+.tat-reading-card p { margin-top: 12px; color: var(--ink-soft); line-height: 1.7; font-size: 14px; }
+.tat-public-note { margin-top: 32px; padding: 24px; background: var(--paper); border-left: 3px solid var(--c-ochre); border-radius: 0 12px 12px 0; }
+.tat-public-note strong { color: var(--c-ochre); }
+.tat-public-note p { margin-top: 8px; color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+.tat-archive-cta { display: flex; justify-content: space-between; align-items: center; min-height: 56px; margin-top: 24px; padding: 16px 24px; background: var(--ink); color: #fff; border-radius: 12px; font-size: 15px; }
+.tat-archive-cta:hover { background: var(--c-ochre); }
+.tat-part { scroll-margin-top: calc(var(--nav-h) + 48px); padding: 64px 0; border-top: 1px solid var(--hairline); }
+.tat-part:nth-of-type(even) { background: var(--paper); }
+.tat-part-banner, .tat-content { max-width: 1024px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.tat-part-no { color: var(--c-ochre); font-size: 12px; font-weight: 650; letter-spacing: .14em; }
+.tat-part-banner h2 { margin-top: 12px; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.02em; }
+.tat-part-banner p { max-width: 800px; margin-top: 16px; color: var(--ink-soft); line-height: 1.75; }
+.tat-content { margin-top: 32px; }
+.tat-content .reveal { opacity: 1; transform: none; transition: none; }
+.tat-content .block-card { background: #fff; border: 1px solid var(--hairline); border-radius: 12px; padding: 32px; margin: 24px 0; box-shadow: none; }
+.tat-content .block-card h2 { margin: 0 0 24px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); color: var(--ink); font-size: clamp(23px, 3vw, 30px); line-height: 1.35; letter-spacing: -.015em; }
+.tat-content .block-card h3 { margin: 28px 0 12px; color: var(--c-ochre); font-size: 20px; line-height: 1.45; }
+.tat-content .block-card p, .tat-content .block-card li { color: rgba(43,38,34,.94); line-height: 1.8; }
+.tat-content .block-card ul, .tat-content .block-card ol { padding-left: 24px; }
+.tat-content .block-card li { margin: 8px 0; }
+.tat-content .block-card li::marker { color: var(--c-ochre); }
+.tat-content .intro { padding: 0; }
+.tat-content blockquote { margin: 24px 0; padding: 24px; background: var(--paper); border-left: 3px solid var(--c-ochre); border-radius: 0 12px 12px 0; color: var(--ink); }
+.tat-content blockquote p { margin: 0 0 8px; }
+.tat-content blockquote p:last-child { margin-bottom: 0; color: var(--ink-soft); font-size: 13px; }
+.tat-content .table-wrap { overflow-x: auto; contain: inline-size; border: 1px solid var(--hairline); border-radius: 12px; margin: 16px 0 24px; }
+.tat-content table { width: 100%; border-collapse: collapse; }
+.tat-content th, .tat-content td { padding: 16px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; line-height: 1.65; }
+.tat-content th { color: var(--c-ochre); background: var(--paper); white-space: nowrap; }
+.tat-content tr:last-child td { border-bottom: 0; }
+.tat-content .stats ul { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0; list-style: none; }
+.tat-content .stats li { margin: 0; padding: 24px; background: var(--paper); border: 1px solid var(--hairline); border-radius: 12px; }
+.tat-content .feature { --text: rgba(255,252,248,.94); --muted: rgba(255,252,248,.66); --accent: #dfa593; --accent2: #efbbaa; --line: rgba(255,255,255,.14); --soft: rgba(255,255,255,.06); background: #352d29; }
+.tat-content .feature p, .tat-content .feature li, .tat-content .feature h2 { color: var(--text); }
+.tat-content .next-step { border: 2px solid var(--c-ochre); background: #fff9f4; }
+.tat-archive-link { margin: 24px 0; text-align: left; }
+.tat-archive-link a { display: inline-flex; min-height: 48px; align-items: center; padding: 12px 20px; border: 1px solid var(--c-ochre); border-radius: 24px; color: var(--c-ochre); }
+.tat-archive-link a:hover { background: var(--c-ochre); color: #fff; }
+@media (max-width: 960px) {
+  .tat-stat-grid { grid-template-columns: 1fr 1fr; }
+  .tat-reading-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .tat-hero-inner { padding: 64px 20px 56px; }
+  .tat-shell, .tat-part-banner, .tat-content { padding-left: 20px; padding-right: 20px; }
+  .tat-overview, .tat-part { padding-top: 48px; padding-bottom: 48px; }
+  .tat-stat-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .tat-stat { padding: 20px; }
+  .tat-content .block-card { padding: 24px; }
+  .tat-content .stats ul { grid-template-columns: 1fr; }
+  .tat-content th, .tat-content td { padding: 12px; }
+}
+@media print {
+  .globalnav, .tat-localnav, .tat-archive-cta, .tat-archive-link, .nav-burger, .mobile-menu { display: none !important; }
+  .tat-hero-inner, .tat-shell, .tat-part-banner, .tat-content { max-width: none; padding-left: 0; padding-right: 0; }
+  .tat-part { page-break-before: always; }
+  .tat-content .block-card, .tat-content table, .tat-content blockquote { page-break-inside: avoid; }
+}
