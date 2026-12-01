@@ -97,6 +97,16 @@
         ['逐讲论文', '/marathon/thinking.html']
       ]}
     ],
+    'logical-levels.html': [
+      { head: '逻辑层次', items: [
+        ['模块一 · PLL-1', '/logical-levels.html#module-1'],
+        ['模块二 · PLL-2', '/logical-levels.html#module-2'],
+        ['模块三 · PLL-3', '/logical-levels.html#module-3']
+      ]},
+      { head: '课程视频', items: [
+        ['全部 58 段视频', '/logical-levels.html']
+      ]}
+    ],
     'cuisine.html': [
       { head: '私房菜', items: [
         ['崔老师食谱', '/cuisine.html'],
@@ -113,6 +123,18 @@
   var nav = document.querySelector('.globalnav');
   if (!nav) return;
   var isMobile = function () { return window.matchMedia('(max-width: 834px)').matches; };
+
+  /* 为尚未静态更新的三级页面补齐“逻辑层次”入口，保持全站导航一致。 */
+  (function ensureLogicalLevelsLink() {
+    var menu = nav.querySelector('.nav-menu');
+    if (!menu || menu.querySelector('a[href$="logical-levels.html"]')) return;
+    var cuisine = menu.querySelector('a[href$="cuisine.html"]');
+    if (!cuisine) return;
+    var link = document.createElement('a');
+    link.href = (cuisine.getAttribute('href') || 'cuisine.html').replace(/cuisine\.html$/, 'logical-levels.html');
+    link.textContent = '逻辑层次';
+    menu.insertBefore(link, cuisine);
+  })();
 
   /* ============ 二级大菜单（桌面端 hover 展开） ============ */
   var panel = null;
@@ -227,6 +249,7 @@
     'art.html': '艺术鉴赏',
     'philosophy.html': '哲学思考',
     'thinking.html': '思考如何思考',
+    'logical-levels.html': '逻辑层次',
     'cuisine.html': '私房菜'
   };
 

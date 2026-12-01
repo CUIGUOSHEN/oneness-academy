@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>逻辑层次 · 壹點學園 Oneness Academy</title>
+<meta name="description" content="逻辑层次 PLL 课程视频：3 个模块、9 天学习、58 段视频。">
+<link rel="icon" type="image/png" href="assets/img/logo-red-128.png">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201-logical-levels">
+<style>
+  .pll-hero { padding: 68px 22px 58px; }
+  .pll-kicker {
+    margin-bottom: 16px;
+    color: var(--brand-red);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+  }
+  .pll-hero .page-logo { margin-bottom: 26px; }
+  .pll-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 24px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .pll-stats strong { color: var(--ink); font-weight: 600; }
+  .pll-localnav {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .pll-localnav-inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 22px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+  }
+  .pll-localnav a { color: var(--ink-soft); font-size: 13px; }
+  .pll-localnav a:hover { color: var(--brand-red); }
+  .pll-main { padding: 56px 22px 80px; }
+  .pll-shell { max-width: 1024px; margin: 0 auto; text-align: left; }
+  .pll-instruction {
+    margin: 0 0 42px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+  }
+  .pll-module { --module-accent: var(--brand-red); margin-bottom: 68px; scroll-margin-top: 108px; }
+  .pll-module:last-child { margin-bottom: 0; }
+  .pll-module[data-module="2"] { --module-accent: var(--c-ochre); }
+  .pll-module[data-module="3"] { --module-accent: var(--c-teal); }
+  .pll-module-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .pll-module-no {
+    margin-bottom: 7px;
+    color: var(--module-accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+  }
+  .pll-module h2 { font-size: clamp(27px, 4vw, 38px); font-weight: 600; }
+  .pll-module-meta { color: var(--ink-faint); font-size: 13px; white-space: nowrap; }
+  .pll-days { display: grid; gap: 22px; margin-top: 26px; }
+  .pll-day {
+    padding: 22px;
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+  }
+  .pll-day-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .pll-day-head h3 { font-size: 18px; font-weight: 600; }
+  .pll-day-code { color: var(--module-accent); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+  .pll-day-count { margin-left: auto; color: var(--ink-faint); font-size: 12px; }
+  .pll-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .pll-video {
+    min-height: 52px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .pll-video:hover {
+    border-color: var(--module-accent);
+    box-shadow: 0 6px 18px rgba(43, 38, 34, 0.07);
+    transform: translateY(-1px);
+  }
+  .pll-video-code { color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: 0.015em; }
+  .pll-video-go { color: var(--module-accent); font-size: 12px; white-space: nowrap; }
+  .pll-back { display: block; margin-top: 42px; text-align: center; }
+  @media (max-width: 760px) {
+    .pll-hero { padding: 52px 20px 44px; }
+    .pll-main { padding: 40px 18px 60px; }
+    .pll-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pll-module { margin-bottom: 52px; }
+    .pll-day { padding: 18px; }
+  }
+  @media (max-width: 480px) {
+    .pll-localnav-inner { gap: 20px; padding: 0 16px; }
+    .pll-module-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .pll-video-grid { grid-template-columns: 1fr; }
+    .pll-video { min-height: 50px; }
+  }
+</style>
+</head>
+<body>
+<div class="rainbow-bar" aria-hidden="true"></div>
+
+<nav class="globalnav" aria-label="全局导航">
+  <div class="globalnav-content">
+    <a class="nav-logo" href="index.html" aria-label="壹點學園首页">
+      <img src="assets/img/logo-red-128.png" alt="壹點學園" width="22" height="22">
+    </a>
+    <div class="nav-menu">
+      <a href="about.html">2048</a>
+      <a href="library.html">图书馆</a>
+      <a href="marathon.html">早课马拉松</a>
+      <a href="coaching.html">教练</a>
+      <a href="business.html">商学院</a>
+      <a href="ai.html">人工智能</a>
+      <a href="art.html">艺术鉴赏</a>
+      <a href="philosophy.html">哲学思考</a>
+      <a href="thinking.html">思考如何思考</a>
+      <a href="logical-levels.html" class="active">逻辑层次</a>
+      <a href="cuisine.html">私房菜</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-search" id="search-toggle" aria-label="搜索">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+      </button>
+      <a class="nav-login" href="login.html">登录</a>
+    </div>
+  </div>
+  <div class="search-panel" id="search-panel">
+    <div class="search-inner">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+        <input type="text" id="search-input" placeholder="搜索壹點學園">
+        <button class="search-close" id="search-close" aria-label="关闭搜索">&times;</button>
+      </div>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero pll-hero">
+  <img class="page-logo" src="assets/img/logo-red-128.png" alt="" width="64" height="64">
+  <div class="pll-kicker">LOGICAL LEVELS · PLL</div>
+  <h1>逻辑层次</h1>
+  <p class="page-sub">按模块与天次，进入每一段课程视频。</p>
+  <div class="pll-stats" aria-label="课程统计">
+    <span><strong>3</strong> 个模块</span>
+    <span><strong>9</strong> 天内容</span>
+    <span><strong>58</strong> 段视频</span>
+  </div>
+  <div class="page-rule"></div>
+</header>
+
+<nav class="pll-localnav" aria-label="逻辑层次模块导航">
+  <div class="pll-localnav-inner">
+    <a href="#module-1">模块一 · PLL-1</a>
+    <a href="#module-2">模块二 · PLL-2</a>
+    <a href="#module-3">模块三 · PLL-3</a>
+  </div>
+</nav>
+
+<main class="pll-main">
+  <div class="pll-shell">
+    <p class="pll-instruction">点击任意 PLL 编号，将在新窗口打开对应的腾讯会议视频。</p>
+
+    <section class="pll-module" id="module-1" data-module="1" aria-labelledby="module-1-title">
+      <div class="pll-module-head">
+        <div>
+          <div class="pll-module-no">MODULE 01</div>
+          <h2 id="module-1-title">模块一</h2>
+        </div>
+        <div class="pll-module-meta">PLL-1 · 3 天 · 19 段视频</div>
+      </div>
+      <div class="pll-days">
+        <section class="pll-day" aria-labelledby="day-1-1-title">
+          <div class="pll-day-head"><h3 id="day-1-1-title">第 1 天</h3><span class="pll-day-code">PLL-1.1</span><span class="pll-day-count">6 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2kqmxLpR60" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.1.1，打开视频"><span class="pll-video-code">PLL-1.1.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2rm36pYqe0" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.1.2，打开视频"><span class="pll-video-code">PLL-1.1.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KmkQeyPJ5b" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.1.3，打开视频"><span class="pll-video-code">PLL-1.1.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2G6xbZkP40" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.1.4，打开视频"><span class="pll-video-code">PLL-1.1.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2MY73Xz95a" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.1.5，打开视频"><span class="pll-video-code">PLL-1.1.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/lRD1jwDY54" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.1.6，打开视频"><span class="pll-video-code">PLL-1.1.6</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+        <section class="pll-day" aria-labelledby="day-1-2-title">
+          <div class="pll-day-head"><h3 id="day-1-2-title">第 2 天</h3><span class="pll-day-code">PLL-1.2</span><span class="pll-day-count">7 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/N139MLEP5a" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.2.1，打开视频"><span class="pll-video-code">PLL-1.2.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NXOAneG837" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.2.2，打开视频"><span class="pll-video-code">PLL-1.2.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/Ngr5ajAE96" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.2.3，打开视频"><span class="pll-video-code">PLL-1.2.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KwZn01VQ3f" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.2.4，打开视频"><span class="pll-video-code">PLL-1.2.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/l6XpyLxPbf" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.2.5，打开视频"><span class="pll-video-code">PLL-1.2.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2k9WdwJ4a1" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.2.6，打开视频"><span class="pll-video-code">PLL-1.2.6</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2qePvW1gb3" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.2.7，打开视频"><span class="pll-video-code">PLL-1.2.7</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+        <section class="pll-day" aria-labelledby="day-1-3-title">
+          <div class="pll-day-head"><h3 id="day-1-3-title">第 3 天</h3><span class="pll-day-code">PLL-1.3</span><span class="pll-day-count">6 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NQOe3gkX67" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.3.1，打开视频"><span class="pll-video-code">PLL-1.3.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/29yDMeAbf4" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.3.2，打开视频"><span class="pll-video-code">PLL-1.3.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KP83Bo9B54" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.3.3，打开视频"><span class="pll-video-code">PLL-1.3.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2qeWjX0gfa" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.3.4，打开视频"><span class="pll-video-code">PLL-1.3.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KmYjbvexcb" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.3.5，打开视频"><span class="pll-video-code">PLL-1.3.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KzZQ6d9v3c" target="_blank" rel="noopener noreferrer" aria-label="PLL-1.3.6，打开视频"><span class="pll-video-code">PLL-1.3.6</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="pll-module" id="module-2" data-module="2" aria-labelledby="module-2-title">
+      <div class="pll-module-head">
+        <div>
+          <div class="pll-module-no">MODULE 02</div>
+          <h2 id="module-2-title">模块二</h2>
+        </div>
+        <div class="pll-module-meta">PLL-2 · 3 天 · 20 段视频</div>
+      </div>
+      <div class="pll-days">
+        <section class="pll-day" aria-labelledby="day-2-1-title">
+          <div class="pll-day-head"><h3 id="day-2-1-title">第 1 天</h3><span class="pll-day-code">PLL-2.1</span><span class="pll-day-count">7 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2ymXw70Rbd" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.1.1，打开视频"><span class="pll-video-code">PLL-2.1.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/lvMXxJDAd2" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.1.2，打开视频"><span class="pll-video-code">PLL-2.1.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KDy486QB82" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.1.3，打开视频"><span class="pll-video-code">PLL-2.1.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NL5oO6Jpa7" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.1.4，打开视频"><span class="pll-video-code">PLL-2.1.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NQmn8zkJ50" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.1.5，打开视频"><span class="pll-video-code">PLL-2.1.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/K03RExzr45" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.1.6，打开视频"><span class="pll-video-code">PLL-2.1.6</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2GOLywwMf8" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.1.7，打开视频"><span class="pll-video-code">PLL-2.1.7</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+        <section class="pll-day" aria-labelledby="day-2-2-title">
+          <div class="pll-day-head"><h3 id="day-2-2-title">第 2 天</h3><span class="pll-day-code">PLL-2.2</span><span class="pll-day-count">7 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2OwzO8D7e1" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.2.1，打开视频"><span class="pll-video-code">PLL-2.2.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2pYjBmJ565" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.2.2，打开视频"><span class="pll-video-code">PLL-2.2.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KnzV5xMB7a" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.2.3，打开视频"><span class="pll-video-code">PLL-2.2.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/l5yLmw1g69" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.2.4，打开视频"><span class="pll-video-code">PLL-2.2.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/ldzDAQLY2b" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.2.5，打开视频"><span class="pll-video-code">PLL-2.2.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2By93rj4ae" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.2.6，打开视频"><span class="pll-video-code">PLL-2.2.6</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/lRP5pLJD37" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.2.7，打开视频"><span class="pll-video-code">PLL-2.2.7</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+        <section class="pll-day" aria-labelledby="day-2-3-title">
+          <div class="pll-day-head"><h3 id="day-2-3-title">第 3 天</h3><span class="pll-day-code">PLL-2.3</span><span class="pll-day-count">6 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2By9awXdaa" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.3.1，打开视频"><span class="pll-video-code">PLL-2.3.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NbzyWnRq68" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.3.2，打开视频"><span class="pll-video-code">PLL-2.3.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/23Awv05bc7" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.3.3，打开视频"><span class="pll-video-code">PLL-2.3.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2YgDAMbPd3" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.3.4，打开视频"><span class="pll-video-code">PLL-2.3.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NL5Rpvo73a" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.3.5，打开视频"><span class="pll-video-code">PLL-2.3.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/l5ymPyxZdf" target="_blank" rel="noopener noreferrer" aria-label="PLL-2.3.6，打开视频"><span class="pll-video-code">PLL-2.3.6</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="pll-module" id="module-3" data-module="3" aria-labelledby="module-3-title">
+      <div class="pll-module-head">
+        <div>
+          <div class="pll-module-no">MODULE 03</div>
+          <h2 id="module-3-title">模块三</h2>
+        </div>
+        <div class="pll-module-meta">PLL-3 · 3 天 · 19 段视频</div>
+      </div>
+      <div class="pll-days">
+        <section class="pll-day" aria-labelledby="day-3-1-title">
+          <div class="pll-day-head"><h3 id="day-3-1-title">第 1 天</h3><span class="pll-day-code">PLL-3.1</span><span class="pll-day-count">6 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/lvMgWLwB3e" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.1.1，打开视频"><span class="pll-video-code">PLL-3.1.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KezObbnW94" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.1.2，打开视频"><span class="pll-video-code">PLL-3.1.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NQmzkwrj49" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.1.3，打开视频"><span class="pll-video-code">PLL-3.1.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2V0RJGzP69" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.1.4，打开视频"><span class="pll-video-code">PLL-3.1.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KmzVMG3za6" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.1.5，打开视频"><span class="pll-video-code">PLL-3.1.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KwwPPWZnc0" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.1.6，打开视频"><span class="pll-video-code">PLL-3.1.6</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+        <section class="pll-day" aria-labelledby="day-3-2-title">
+          <div class="pll-day-head"><h3 id="day-3-2-title">第 2 天</h3><span class="pll-day-code">PLL-3.2</span><span class="pll-day-count">6 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2Byjq9WVb9" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.2.1，打开视频"><span class="pll-video-code">PLL-3.2.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NgzYo0AXb0" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.2.2，打开视频"><span class="pll-video-code">PLL-3.2.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2Z7eXGw770" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.2.3，打开视频"><span class="pll-video-code">PLL-3.2.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KwwjrrDn97" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.2.4，打开视频"><span class="pll-video-code">PLL-3.2.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KP8vzVne9a" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.2.5，打开视频"><span class="pll-video-code">PLL-3.2.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NX3xkAgPec" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.2.6，打开视频"><span class="pll-video-code">PLL-3.2.6</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+        <section class="pll-day" aria-labelledby="day-3-3-title">
+          <div class="pll-day-head"><h3 id="day-3-3-title">第 3 天</h3><span class="pll-day-code">PLL-3.3</span><span class="pll-day-count">7 段</span></div>
+          <div class="pll-video-grid">
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KWpRgYoB2d" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.3.1，打开视频"><span class="pll-video-code">PLL-3.3.1</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/KP8vAB6wfa" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.3.2，打开视频"><span class="pll-video-code">PLL-3.3.2</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/N8dvGZ9Je8" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.3.3，打开视频"><span class="pll-video-code">PLL-3.3.3</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/NL5XZ68nf7" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.3.4，打开视频"><span class="pll-video-code">PLL-3.3.4</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2qeDRwpm38" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.3.5，打开视频"><span class="pll-video-code">PLL-3.3.5</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/2ByBqLOo5c" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.3.6，打开视频"><span class="pll-video-code">PLL-3.3.6</span><span class="pll-video-go">观看 ↗</span></a>
+            <a class="pll-video" href="https://meeting.tencent.com/crm/lvMWzWWd67" target="_blank" rel="noopener noreferrer" aria-label="PLL-3.3.7，打开视频"><span class="pll-video-code">PLL-3.3.7</span><span class="pll-video-go">观看 ↗</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <a class="back-home pll-back" href="index.html">返回首页 &gt;</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="about.html">关于我们</a>
+      <a href="about.html">主理人介绍</a>
+      <a href="#">联系我们</a>
+      <a href="#">招生咨询</a>
+      <a href="#">合作洽谈</a>
+      <a href="#">隐私政策</a>
+      <a href="#">使用条款</a>
+      <a href="#">网站地图</a>
+    </div>
+    <div class="footer-legal">
+      <span>Copyright © 2026 壹點學園 Oneness Academy. 保留所有权利。</span>
+      <span>京ICP备XXXXXXXX号-1（占位，替换为实际备案号）</span>
+    </div>
+    <div class="footer-brand">
+      <img src="assets/img/logo-red-128.png" alt="壹點學園" width="18" height="18">
+      <span>壹點學園 · 学习型组织的入口</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/nav-auth.js"></script>
+</body>
+</html>
